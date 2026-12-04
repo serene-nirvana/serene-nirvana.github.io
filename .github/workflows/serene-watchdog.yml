@@ -21,6 +21,9 @@ jobs:
           if not v:
               print("The bot hasn't set its check-in time yet - nothing to check.")
               sys.exit(0)
+          if v == "paused":
+              print("The bot is paused - nothing to check.")
+              sys.exit(0)
           try:
               due = dt.datetime.fromisoformat(v.replace("Z", "+00:00"))
           except ValueError:
